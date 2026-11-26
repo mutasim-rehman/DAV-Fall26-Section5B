@@ -1,0 +1,30 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+  "description": "Task 2: Average PM2.5 by station, sorted highest to lowest",
+  "data": {
+    "url": "air_quality.csv"
+  },
+  "transform": [
+    {
+      "filter": "isValid(datum.pm25)"
+    }
+  ],
+  "mark": {
+    "type": "bar",
+    "tooltip": true
+  },
+  "encoding": {
+    "x": {
+      "field": "station",
+      "type": "nominal",
+      "sort": "-y",
+      "title": "Station"
+    },
+    "y": {
+      "aggregate": "mean",
+      "field": "pm25",
+      "type": "quantitative",
+      "title": "Average PM2.5"
+    }
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+  "description": "Task 4: Grouped bar chart of monthly average PM2.5 by station",
+  "data": {
+    "url": "air_quality.csv"
+  },
+  "transform": [
+    {
+      "filter": "isValid(datum.pm25)"
+    }
+  ],
+  "mark": {
+    "type": "bar",
+    "tooltip": true
+  },
+  "encoding": {
+    "x": {
+      "timeUnit": "yearmonth",
+      "field": "date",
+      "type": "ordinal",
+      "title": "Month"
+    },
+    "xOffset": {
+      "field": "station",
+      "type": "nominal"
+    },
+    "y": {
+      "aggregate": "mean",
+      "field": "pm25",
+      "type": "quantitative",
+      "title": "Average PM2.5"
+    },
+    "color": {
+      "field": "station",
+      "type": "nominal",
+      "title": "Station"
+    }
+  }
+}

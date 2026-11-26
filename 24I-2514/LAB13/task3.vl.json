@@ -1,0 +1,52 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+  "description": "Task 3: Daily PM2.5 for all stations with alert limit at 75",
+  "data": {
+    "url": "air_quality.csv"
+  },
+  "transform": [
+    {
+      "filter": "isValid(datum.pm25)"
+    }
+  ],
+  "layer": [
+    {
+      "mark": {
+        "type": "line",
+        "tooltip": true
+      },
+      "encoding": {
+        "x": {
+          "field": "date",
+          "type": "temporal",
+          "title": "Date"
+        },
+        "y": {
+          "field": "pm25",
+          "type": "quantitative",
+          "title": "PM2.5"
+        },
+        "color": {
+          "field": "station",
+          "type": "nominal",
+          "title": "Station"
+        }
+      }
+    },
+    {
+      "mark": {
+        "type": "rule",
+        "color": "red",
+        "strokeDash": [
+          4,
+          4
+        ]
+      },
+      "encoding": {
+        "y": {
+          "datum": 75
+        }
+      }
+    }
+  ]
+}
