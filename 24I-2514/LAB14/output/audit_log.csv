@@ -1,0 +1,25 @@
+dataset,issue,action,records_affected
+feeder_register.csv,Mixed transformer capacity units (MVA vs kVA),Converted MVA to kVA (x1000) and computed effective kW at 0.9 power factor,6
+energy_records.csv,"Exact duplicate (feeder, month) rows",Removed duplicate rows,12
+energy_records.csv,Inconsistent feeder name casing/spacing/suffix,Standardized to canonical feeder_register names,33
+energy_records.csv,Mid-year feeder renames (Heritage / New Valley),Merged with Court Road Feeder / Valley Feeder per field_notes,12
+energy_records.csv,Mixed energy units (MWh vs kWh),Converted MWh to kWh (x1000),35
+energy_records.csv,Mixed peak load units (MW vs kW),Converted MW to kW (x1000),18
+energy_records.csv,Negative energy_supplied sign-entry errors,Took absolute value (Mango Grove & Well Side 2025-03),2
+energy_records.csv,Impossible energy_billed > energy_supplied,Flagged and imputed billed using feeder clean billing ratio,5
+energy_records.csv,Missing energy_supplied values,Imputed from energy_billed / feeder clean billing ratio,5
+energy_records.csv,Missing energy_billed values,Imputed from energy_supplied * feeder clean billing ratio,1
+energy_records.csv,Missing peak_load values,Imputed using feeder median peak load,4
+energy_records.csv,Lakeside Feeder identical flatlined readings (May-Dec),Kept & flagged suspect_manual_flatline per field note,8
+energy_records.csv,Dry Port Feeder May partial month & Cement Aug shutdown,"Kept & flagged (genuine operational events, not deleted)",2
+energy_records.csv,Memo: Rural grid meters over-reported supply by 14% (Sep-Dec 2025),Divided Rural Sep-Dec energy_supplied by 1.14,40
+billing_records.csv,"Exact duplicate (feeder, month, tariff) rows",Removed duplicate rows,25
+billing_records.csv,Inconsistent feeder names & renames,Standardized to canonical names,109
+billing_records.csv,"Inconsistent tariff category labels (Dom., Ind., case)",Standardized to Domestic/Commercial/Industrial/Agricultural,23
+billing_records.csv,Missing amount_paid_rs values,Imputed using feeder-tariff average collection rate,18
+outage_logs.csv,Exact duplicate outage_id rows,Removed duplicate outage logs,60
+outage_logs.csv,Inconsistent feeder names & renames,Standardized to canonical names,143
+outage_logs.csv,Inconsistent reported_cause casing/trailing spaces,Standardized to 6 clean cause categories,101
+outage_logs.csv,Mixed datetime formats (DD/MM/YYYY vs YYYY-MM-DD),Standardized all timestamps to ISO YYYY-MM-DD HH:MM,364
+outage_logs.csv,Negative outage duration (restoration < start),Swapped reversed start/restoration timestamps (same-day 0.5-3.5h),25
+outage_logs.csv,Missing restoration_time values,Imputed duration using cause-specific median outage duration,20
